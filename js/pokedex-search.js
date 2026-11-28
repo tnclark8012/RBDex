@@ -25,7 +25,7 @@ var PokedexSearchPanel = Panels.Panel.extend({
 		if (fragment === 'locatiosn') fragment = 'locations/';
 		if (questionIndex >= 0) fragment = fragment.slice(0, questionIndex);
 		var buf = '<div class="pfx-body"><form class="pokedex">';
-		buf += '<h1><a href="/" data-target="replace">Pok&eacute;dex</a></h1>';
+		buf += '<h1><a href="'+DexRoot+'" data-target="replace">Pok&eacute;dex</a></h1>';
 		buf += '<ul class="tabbar centered" style="margin-bottom: 18px"><li><button class="button nav-first' + (fragment === '' ? ' cur' : '') + '" value="">Search</button></li>';
 		buf += '<li><button class="button' + (fragment === 'pokemon/' ? ' cur' : '') + '" value="pokemon/">Pok&eacute;mon</button></li>';
 		buf += '<li><button class="button' + (fragment === 'locations/' ? ' cur' : '') + '" value="locations/">Locations</button></li>';
@@ -152,7 +152,7 @@ var PokedexSearchPanel = Panels.Panel.extend({
 				return;
 			}
 			if (this.activeLink) {
-				var path = this.activeLink.pathname.substr(1);
+				var path = this.activeLink.pathname.substr(this.app.root.length);
 				if (path === 'moves/' || path === 'pokemon/') {
 					this.app.go(path, this, true);
 					return;

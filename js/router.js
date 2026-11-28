@@ -1,4 +1,13 @@
+// Deep links can be given as ?route=pokemon/piplup (404.html redirects /pokemon/piplup here).
+(function () {
+	var match = /[?&]route=([^&#]*)/.exec(location.search);
+	if (!match || !window.history || !history.replaceState) return;
+	var route = decodeURIComponent(match[1].replace(/\+/g, ' ')).replace(/^\/+/, '');
+	history.replaceState(null, '', DexRoot + route + location.hash);
+})();
+
 var Pokedex = Panels.App.extend({
+	root: DexRoot,
 	topbarView: Topbar,
 	backButtonPrefix: '<i class="fa fa-chevron-left"></i> ',
 	states2: {

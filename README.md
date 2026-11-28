@@ -10,6 +10,14 @@ Expanded features include:
 
 Navigation: [Website](https://may8th1995.github.io/RBDex/) | [Client repository](https://github.com/May8th1995/RB-Client) | **Dex repository**
 
+Deep links
+------------------------------------------------------------------------
+
+Pages can be linked directly, e.g. `https://tnclark8012.github.io/RBDex/pokemon/piplup`,
+`/RBDex/abilities/torrent` or `/RBDex/locations/littleroottown`. On GitHub Pages,
+`404.html` redirects such paths to `/RBDex/?route=pokemon/piplup`, which the app
+loads and rewrites back to the clean URL. The `?route=` form can also be linked directly.
+
 Offline data package
 ------------------------------------------------------------------------
 
