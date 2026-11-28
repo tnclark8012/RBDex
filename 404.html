@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html><head>
+	<meta charset="utf-8" />
+	<title>Pok&eacute;dex</title>
+	<script>
+		// GitHub Pages serves this file for unknown paths. Redirect deep links like
+		// /RBDex/pokemon/piplup to /RBDex/?route=pokemon/piplup so the dex can open them.
+		(function () {
+			var l = window.location;
+			var m = /^(.*?\/)((?:pokemon|moves|items|abilities|types|categories|tags|egggroups|tiers|locations|articles)(?:\/.*)?)$/.exec(l.pathname);
+			if (m) l.replace(m[1] + '?route=' + encodeURIComponent(m[2] + l.search) + l.hash);
+		})();
+	</script>
+</head><body>
+	<p>Page not found. <a href="/RBDex/">Go to the Pok&eacute;dex</a></p>
+</body></html>
